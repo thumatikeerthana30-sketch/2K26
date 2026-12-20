@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: shilohu-prayer-hall-grand-test
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST_PASSWORD
+        sync: false
+      - key: HOST_SESSION_SECRET
+        generateValue: true
+      - key: HOST_RESULT_EMAIL
+        value: pauljalli25@gmail.com
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false

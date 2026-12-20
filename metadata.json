@@ -1,0 +1,6 @@
+{
+  "name": "2K26 Shilohu Prayer Hall Grand Test",
+  "description": "Online Telugu objective exam portal and live password-protected host dashboard for 2K26 Shilohu Prayer Hall Grand Test with Firebase sync, Word document import, live timer extensions, and automated PDF email reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

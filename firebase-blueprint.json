@@ -1,0 +1,420 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Marker document identifying a verified host/admin UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["host", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "ExamSet": {
+      "title": "ExamSet",
+      "description": "Metadata for an objective Telugu exam paper set.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "setName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "chunkCount": {
+          "type": "number"
+        },
+        "marksPerQuestion": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "setName",
+        "durationMinutes",
+        "totalQuestions",
+        "chunkCount",
+        "marksPerQuestion",
+        "isActive",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamQuestionChunk": {
+      "title": "ExamQuestionChunk",
+      "description": "Batch of up to 50 Telugu objective questions without correct answers.",
+      "type": "object",
+      "properties": {
+        "setId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "number"
+        },
+        "questions": {
+          "type": "array",
+          "description": "Up to 50 question objects { number, text, options }."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["setId", "chunkIndex", "questions", "updatedAt"]
+    },
+    "ExamAnswerKey": {
+      "title": "ExamAnswerKey",
+      "description": "Host-only answer key mapping question numbers to 0-based correct option indices.",
+      "type": "object",
+      "properties": {
+        "setId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "setName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "answers": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["setId", "setName", "totalQuestions", "answers", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "An examinee's live persisted exam attempt with answers, skip tracking, and live host time extensions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "setId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "setName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "extraMinutes": {
+          "type": "number"
+        },
+        "penaltyCount": {
+          "type": "number"
+        },
+        "startedAtMs": {
+          "type": "number"
+        },
+        "endsAtMs": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "submitted", "time_up"]
+        },
+        "responses": {
+          "type": "object"
+        },
+        "skipped": {
+          "type": "array"
+        },
+        "visited": {
+          "type": "array"
+        },
+        "currentQuestion": {
+          "type": "number"
+        },
+        "attemptedCount": {
+          "type": "number"
+        },
+        "skippedCount": {
+          "type": "number"
+        },
+        "visitedCount": {
+          "type": "number"
+        },
+        "timeTakenSeconds": {
+          "type": "number"
+        },
+        "autoSubmitted": {
+          "type": "boolean"
+        },
+        "submittedAtMs": {
+          "type": "number"
+        },
+        "emailSent": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "candidateName",
+        "setId",
+        "setName",
+        "examTitle",
+        "totalQuestions",
+        "durationMinutes",
+        "extraMinutes",
+        "startedAtMs",
+        "endsAtMs",
+        "status",
+        "responses",
+        "skipped",
+        "visited",
+        "currentQuestion",
+        "attemptedCount",
+        "skippedCount",
+        "visitedCount",
+        "timeTakenSeconds",
+        "autoSubmitted",
+        "submittedAtMs",
+        "emailSent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Host-only graded result record. Strictly unreadable by examinees.",
+      "type": "object",
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "candidateEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "setId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "setName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "attemptedCount": {
+          "type": "number"
+        },
+        "skippedCount": {
+          "type": "number"
+        },
+        "notVisitedCount": {
+          "type": "number"
+        },
+        "rightCount": {
+          "type": "number"
+        },
+        "wrongCount": {
+          "type": "number"
+        },
+        "score": {
+          "type": "number"
+        },
+        "maxScore": {
+          "type": "number"
+        },
+        "percentage": {
+          "type": "number"
+        },
+        "timeTakenSeconds": {
+          "type": "number"
+        },
+        "extraMinutes": {
+          "type": "number"
+        },
+        "autoSubmitted": {
+          "type": "boolean"
+        },
+        "startedAtMs": {
+          "type": "number"
+        },
+        "submittedAtMs": {
+          "type": "number"
+        },
+        "emailStatus": {
+          "type": "string",
+          "enum": ["pending", "sent", "failed", "not_configured"]
+        },
+        "gradedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "attemptId",
+        "userId",
+        "candidateName",
+        "candidateEmail",
+        "setId",
+        "setName",
+        "examTitle",
+        "totalQuestions",
+        "attemptedCount",
+        "skippedCount",
+        "notVisitedCount",
+        "rightCount",
+        "wrongCount",
+        "score",
+        "maxScore",
+        "percentage",
+        "timeTakenSeconds",
+        "extraMinutes",
+        "autoSubmitted",
+        "startedAtMs",
+        "submittedAtMs",
+        "emailStatus",
+        "gradedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized host/admin user records."
+    },
+    "/examSets/{setId}": {
+      "schema": { "$ref": "#/entities/ExamSet" },
+      "description": "Published exam sets selectable by examinees."
+    },
+    "/examSets/{setId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ExamQuestionChunk" },
+      "description": "Chunked Telugu objective questions (50 per doc) without answer keys."
+    },
+    "/examAnswerKeys/{setId}": {
+      "schema": { "$ref": "#/entities/ExamAnswerKey" },
+      "description": "Host-only answer keys isolated from examinees."
+    },
+    "/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Live persisted exam attempts with owner and host access."
+    },
+    "/examResults/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Host-only graded results; examinees cannot read their own results."
+    }
+  }
+}

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .font-telugu {
+    font-family: var(--font-telugu);
+    line-height: 1.7;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Measured church photography backdrop — scroll on mobile to avoid iOS/Android jitter, fixed on desktop */
+.shilohu-backdrop {
+  background-image: linear-gradient(
+      180deg,
+      rgba(10, 28, 62, 0.42) 0%,
+      rgba(15, 38, 78, 0.62) 48%,
+      rgba(10, 24, 52, 0.84) 100%
+    ),
+    url('/assets/aistudio/church_08b4d85d.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: scroll;
+}
+
+.shilohu-backdrop-light {
+  background-image: linear-gradient(
+      180deg,
+      rgba(239, 246, 255, 0.90) 0%,
+      rgba(248, 250, 252, 0.94) 55%,
+      rgba(238, 242, 255, 0.92) 100%
+    ),
+    url('/assets/aistudio/church_08b4d85d.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+
+@media (min-width: 1024px) {
+  .shilohu-backdrop,
+  .shilohu-backdrop-light {
+    background-attachment: fixed;
+  }
+}
+
+/* Simple welcoming entrance animations for SPM 2K26 */
+@keyframes welcomePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(14px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes welcomeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeBar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes welcomeGlow {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+.welcome-pop {
+  animation: welcomePop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.welcome-rise {
+  animation: welcomeRise 0.65s ease-out 0.25s both;
+}
+
+.welcome-rise-delay {
+  animation: welcomeRise 0.7s ease-out 0.42s both;
+}
+
+.welcome-rise-delay-2 {
+  animation: welcomeRise 0.7s ease-out 0.65s both;
+}
+
+.welcome-bar {
+  animation: welcomeBar 2.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.welcome-glow {
+  animation: welcomeGlow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .shilohu-backdrop,
+  .shilohu-backdrop-light {
+    background-image: none !important;
+    background: #ffffff !important;
+  }
+}
